@@ -1,0 +1,2 @@
+# /etc/cron.d/qga-guard - hourly at :17, low priority, hard 60 s limit
+17 * * * * root timeout 60 nice -n 19 ionice -c3 /usr/local/sbin/qga-guard.sh >> /var/log/qga-guard.log 2>&1

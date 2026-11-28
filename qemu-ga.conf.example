@@ -1,0 +1,8 @@
+# /etc/qemu/qemu-ga.conf  - block the 12 RPCs that let the host run commands,
+# read/write files, or take over SSH keys / passwords inside the VM.
+# Everything else (ping, info, shutdown, fsfreeze for snapshots, time sync, fstrim...) stays allowed.
+# Key name "block-rpcs". Old versions used "blacklist" (removed in QEMU 9.1); check: qemu-ga --help
+# Check your provider's ToS first: some providers forbid restricting the guest agent.
+# Rollback: rm /etc/qemu/qemu-ga.conf && systemctl restart qemu-guest-agent
+[general]
+block-rpcs=guest-exec,guest-exec-status,guest-file-open,guest-file-close,guest-file-read,guest-file-write,guest-file-seek,guest-file-flush,guest-ssh-get-authorized-keys,guest-ssh-add-authorized-keys,guest-ssh-remove-authorized-keys,guest-set-user-password
